@@ -101,7 +101,7 @@ Requiere [Docker Desktop](https://www.docker.com/products/docker-desktop/) insta
 git clone https://github.com/Juandi1602/InvenTrack.git
 cd InvenTrack
 cp .env.example .env   # completa tus variables (ver más abajo)
-docker-compose up --build
+docker compose up --build
 ```
 
 Esto levanta 3 contenedores: MySQL (con el schema ya creado), backend (puerto 4000) y frontend (puerto 5173).
@@ -131,16 +131,16 @@ Necesitas MySQL corriendo localmente y crear la base de datos `inventrack` con e
 
 ## 🔑 Variables de entorno
 
-Copia `backend/.env.example` a `backend/.env` (o el `.env.example` de la raíz si usas Docker) y completa:
+Copia `.env.example` a `.env` y completa:
 
 ```
 PORT=4000
-DB_HOST=localhost
+DB_HOST=mysql
 DB_USER=root
-DB_PASSWORD=tu_password
+DB_PASSWORD=12345
 DB_NAME=inventrack
-JWT_SECRET=un_secreto_largo_y_aleatorio
-GROQ_API_KEY=tu_api_key_de_groq
+JWT_SECRET=change_this_jwt_secret
+GROQ_API_KEY=change_this_groq_api_key
 ```
 
 La API key de Groq es gratuita — consíguela en [console.groq.com/keys](https://console.groq.com/keys).
@@ -149,7 +149,12 @@ La API key de Groq es gratuita — consíguela en [console.groq.com/keys](https:
 
 ## 👤 Primer usuario
 
-La base de datos empieza vacía. Crea tu primer usuario admin con una petición POST:
+La base de datos incluye un usuario admin por defecto cuando se crea el volumen MySQL por primera vez:
+
+- email: `admin@inventrack.com`
+- password: `Admin1234!`
+
+Si prefieres crear tu propio admin, puedes usar esta petición POST:
 
 ```
 POST http://localhost:4000/api/auth/register
@@ -162,6 +167,8 @@ Content-Type: application/json
   "rol": "admin"
 }
 ```
+
+> Si ya levantaste el stack antes de este cambio, ejecuta `docker compose down -v` y vuelve a iniciar con `docker compose up --build` para recrear el volumen MySQL y aplicar el seed.
 
 Luego inicia sesión desde la interfaz. Una vez dentro como admin, puedes usar el botón **"Cargar datos demo"** en el Dashboard para poblar el sistema con datos de ejemplo.
 

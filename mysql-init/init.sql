@@ -173,6 +173,10 @@ CREATE TABLE `usuarios` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO usuarios (nombre, email, password, rol, activo) VALUES
+  ('Admin', 'admin@inventrack.com', '$2b$10$KjNF1LWyuZFYMakveEmcSOxdqn5SYSMLAgNxb/wcHBZ5T7gnXNQVi', 'admin', 1);
+
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 

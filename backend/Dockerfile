@@ -6,7 +6,8 @@ COPY package*.json ./
 RUN npm install --production
 
 COPY . .
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup && chown -R appuser:appgroup /app
+USER appuser
 
 EXPOSE 4000
-
 CMD ["node", "src/app.js"]

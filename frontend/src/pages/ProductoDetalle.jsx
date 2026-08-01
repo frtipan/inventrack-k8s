@@ -36,7 +36,7 @@ export default function ProductoDetalle() {
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-6 flex gap-6">
         {producto.imagen_url ? (
           <img
-            src={producto.imagen_url.startsWith('/uploads') ? `http://localhost:4000${producto.imagen_url}` : producto.imagen_url}
+            src={producto.imagen_url.startsWith('/uploads') ? producto.imagen_url : producto.imagen_url}
             alt={producto.nombre}
             className="h-32 w-32 object-cover rounded-lg border border-slate-700"
           />

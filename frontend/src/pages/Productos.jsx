@@ -263,7 +263,7 @@ export default function Productos() {
                     <td className="px-4 py-3">
                       {p.imagen_url ? (
                         <img
-                          src={p.imagen_url.startsWith('/uploads') ? `http://localhost:4000${p.imagen_url}` : p.imagen_url}
+                          src={p.imagen_url}
                           alt={p.nombre}
                           className="h-9 w-9 object-cover rounded-lg border border-slate-700"
                           onError={(e) => { e.target.onerror = null; e.target.src = ''; e.target.style.background = '#1e293b'; }}
@@ -363,7 +363,7 @@ export default function Productos() {
                 {form.imagen_url && !subiendoImagen && (
                   <div className="mt-2 flex items-center gap-3">
                     <img
-                      src={form.imagen_url.startsWith('/uploads') ? `http://localhost:4000${form.imagen_url}` : form.imagen_url}
+                      src={form.imagen_url}
                       alt="Vista previa"
                       className="h-20 w-20 object-cover rounded-lg border border-slate-700"
                       onError={(e) => e.target.style.display = 'none'}
