@@ -4,7 +4,7 @@ services:
     container_name: inventrack-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-12345}
       MYSQL_DATABASE: inventrack
     ports:
       - "3306:3306"
@@ -25,10 +25,10 @@ services:
       PORT: 4000
       DB_HOST: mysql
       DB_USER: root
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD:-12345}
       DB_NAME: inventrack
-      JWT_SECRET: ${JWT_SECRET}
-      GROQ_API_KEY: ${GROQ_API_KEY}
+      JWT_SECRET: ${JWT_SECRET:-change_this_jwt_secret}
+      GROQ_API_KEY: ${GROQ_API_KEY:-change_this_groq_api_key}
     ports:
       - "4000:4000"
     volumes:

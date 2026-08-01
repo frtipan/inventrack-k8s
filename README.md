@@ -98,9 +98,8 @@ Sistema de gestión de inventario full stack, construido con **Node.js + Express
 Requiere [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y corriendo.
 
 ```bash
-git clone https://github.com/Juandi1602/InvenTrack.git
-cd InvenTrack
-cp .env.example .env   # completa tus variables (ver más abajo)
+git clone https://github.com/frtipan/inventrack-k8s.git
+cd inventrack-k8s
 docker compose up --build
 ```
 
@@ -114,7 +113,6 @@ Abre **http://localhost:5173**
 ```bash
 cd backend
 npm install
-cp .env.example .env   # completa tus variables
 npm run dev
 ```
 
@@ -131,16 +129,15 @@ Necesitas MySQL corriendo localmente y crear la base de datos `inventrack` con e
 
 ## 🔑 Variables de entorno
 
-Copia `.env.example` a `.env` y completa:
+El arranque con Docker Compose ya incluye valores por defecto para que no sea necesario usar un archivo `.env.example`.
 
-```
-PORT=4000
-DB_HOST=mysql
-DB_USER=root
-DB_PASSWORD=12345
-DB_NAME=inventrack
-JWT_SECRET=change_this_jwt_secret
-GROQ_API_KEY=change_this_groq_api_key
+Si deseas personalizar los valores, puedes exportarlos en tu shell antes de ejecutar Docker Compose:
+
+```bash
+$env:DB_PASSWORD='12345'
+$env:JWT_SECRET='change_this_jwt_secret'
+$env:GROQ_API_KEY='change_this_groq_api_key'
+docker compose up --build
 ```
 
 La API key de Groq es gratuita — consíguela en [console.groq.com/keys](https://console.groq.com/keys).
@@ -157,7 +154,7 @@ La base de datos incluye un usuario admin por defecto cuando se crea el volumen 
 Si prefieres crear tu propio admin, puedes usar esta petición POST:
 
 ```
-POST http://localhost:4000/api/auth/register
+POST http://localhost:4000/api//auth/register
 Content-Type: application/json
 
 {
@@ -209,6 +206,3 @@ cd backend
 npm test
 ```
 
-Cubre la lógica crítica de transacciones de stock (entradas, salidas, validación de stock insuficiente).
-
----
