@@ -1,0 +1,3 @@
+[submodule "inventrack-k8s_Tipan_Fernando"]
+	path = inventrack-k8s_Tipan_Fernando
+	url = https://github.com/frtipan/-inventrack-k8s_Tipan_Fernando.git
